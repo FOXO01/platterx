@@ -1,0 +1,24 @@
+// server.js
+import express from "express";
+import fetch from "node-fetch";
+
+const app = express();
+app.use(express.json());
+
+app.post("/ask-ai", async (req, res) => {
+  const userPrompt = req.body.prompt;
+
+  const response = await fetch("https://api.openai.com/v1/your-endpoint", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${process.env.OPENAI_API_KEY}` // المفتاح محفوظ في server
+    },
+    body: JSON.stringify({ prompt: userPrompt })
+  });
+
+  const data = await response.json();
+  res.json(data);
+});
+
+app.listen(3000, () => console.log("Server running on port 3000"));
